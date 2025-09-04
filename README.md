@@ -12,7 +12,7 @@ The system features a hierarchical architecture with its own dedicated manager. 
 
 
 ## Why I Created This Application
-A while back, I set myself the challenge of writing one to four articles each month on LinkedIn. My goal was to grow my network, showcase my expertise and perspective, and spark meaningful conversations. Writing, however, has never been my passion or ambition. After testing countless LLM-based tools and finding their results disappointing, I decided to build my own multi-agent application. Now, instead of spending nearly eight hours on a single article, I can craft thoughtful, well-informed pieces in just a couple of hours.
+A while back, I set myself the challenge of writing one to four articles each month on LinkedIn. My goal was to grow my network, showcase my expertise and perspective, and spark meaningful conversations. Writing, however, has never been my passion or ambition. After testing countless LLM-based tools and finding their results disappointing, I decided to build my own multi-agent application. Now, instead of spending nearly eight hours on a single article, I can craft thoughtful, well-informed pieces of content in just a couple of hours.
 
 **Agentic Article Writer solves these problems by:**
 - **Saving 80% of writing time** which is far better then with other tools I have tried
