@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(python test:*)",
+      "Bash(python3:*)",
+      "Bash(source:*)",
+      "WebSearch",
+      "WebFetch(domain:arize.com)",
+      "WebFetch(domain:phoenix.arize.com)",
+      "WebFetch(domain:arize-phoenix.readthedocs.io)",
+      "Bash(pip install:*)",
+      "Bash(/usr/bin/python3:*)",
+      "Bash(python:*)",
+      "Bash(./start_app.sh:*)",
+      "WebFetch(domain:docs.arize.com)",
+      "WebFetch(domain:app.phoenix.arize.com)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
