@@ -173,7 +173,7 @@ def create_tasks(agents, user_prompt):
         Your task is to create a structured requirements document that includes:
         - Clear problem statement or topic to address
         - Target audience identification
-        - Article genre
+        - Article genre: How To guide, Opinion article, Case study, Theoretical article, Interview, Product review, Product comparison, etc.
         - Article length and style preferences
         - Key points or solutions to cover
         - Article length in words
@@ -240,6 +240,7 @@ def create_tasks(agents, user_prompt):
         Create a comprehensive article based on the requirements, research, and analysis.
         
         Writing Guidelines:
+        - Use the article genre to structure the article, and always use best-practices for the article genre.
         - Use the research findings and analysis insights
         - Structure the article for maximum impact
         - Ensure the content meets all specified requirements
@@ -252,6 +253,11 @@ def create_tasks(agents, user_prompt):
         - Never use formal headers just to structure the text. Instead, use headers to address readers with questions and hinglight important points.
         - Your final answer MUST be formatted in Markdown syntax.
         - Include the links to all the articles provided by the research_agent at the bottom of an article in the reference section.
+        - Never use such "formal" language, like 
+           - "The article will cover the following topics"
+           - "The article will be structured in the following way"
+           - "The article will be written in the following style"
+           - etc.
         Create a complete, well-structured article that meets all the initial user requirements.
         """,
         agent=agents[3],  # Tech content strategist
@@ -262,7 +268,8 @@ def create_tasks(agents, user_prompt):
     # Validation Task - Review and approve the final article
     validation_task = Task(
         description="""
-        Approve the article with the user and incorporate all the user feedback in the article.
+        Provide the article written by the writer_agent to the user and 
+        approve it with the user. Pass the feedback to the writer_agent to make changes.
         You do not only need to provide a prepared draft to the user for the final approval but also to provide your personal
         recommendations on how the article may be improved.
         You do not need to make changes by yourself. When a user asks to make a change, you just
