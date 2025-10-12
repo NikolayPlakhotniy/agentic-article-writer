@@ -8,7 +8,7 @@
 
 ## What is Agentic Article Writer?
 Agentic Article Writer is a multi-agent LLM application designed to turn your fleeting ideas into polished, publication-ready articles with ease.
-The system features a hierarchical architecture with its own dedicated manager. Although the process unfolds in a clear sequence, the hierarchical approach consistently delivered superior results.
+The system features a sequential architecture with four specialized agents working in a coordinated workflow.
 
 
 ## Why I Created This Application
@@ -26,24 +26,31 @@ The application also supports tracing through Arise Phoenix, my go-to tool for p
 ## How It Works: The Multi-Agent Approach
 
 ### The AI Team
-The team consists of four specialized agents, each with distinct expertise, and a manager:
-1. **📋 Editor** is responsible for communication with users. He asks clarifying questions and approves the final outcome with the user.
-2. **🔍 Research Agent** - scours the web for current, relevant information and credible sources
-3. **📊 Analysis Agent** - structures information, identifies key insights, and develops compelling arguments
-4. **✍️ Writing Agent** - crafts engaging, well-structured content that maintains authentic voice
+The team consists of four specialized agents working in a sequential workflow:
+1. **📋 Editor** - Responsible for communication with users, asks clarifying questions, creates detailed briefs, and handles final approval
+2. **🔍 Research Agent** - Scours the web for current, relevant information and credible sources
+3. **📊 Analysis Agent** - Structures information, identifies key insights, and develops compelling arguments
+4. **✍️ Writing Agent** - Crafts engaging, well-structured content that maintains authentic voice
 
 
 ### The User Experience
 **Simple Input, Professional Output:**
 1. **Share Your Idea** - Tell what you want to write about in your own words
-2. **Collaborative Refinement** - Agets ask clarifying questions to ensure that they capture your vision perfectly and prepare a detailed brief the user can aprove
+2. **Collaborative Refinement** - Agents ask clarifying questions to ensure they capture your vision perfectly and prepare a detailed brief you can approve
 3. **Intelligent Research** - The team gathers current, relevant information only from credible sources
-4. **Analysis** - The team analyzes the information and structure it for maximum impact
+4. **Analysis** - The team analyzes the information and structures it for maximum impact
 5. **Professional Writing** - Your article is crafted with attention to flow, genre, engagement, and authenticity
-6. **Quality Assurance and enhancement** - Final review and refinement
+6. **Quality Assurance and Enhancement** - Final review and refinement
 
 **Interactive Feedback Loop:**
 Throughout the process, you maintain complete control. The agents present their work for review and incorporate feedback, ensuring the final article truly meets expectations.
+
+**Native CrewAI CLI Integration:**
+The application uses the native CrewAI CLI (`crewai chat`) which provides:
+- **Proper Human Input Handling**: The editor agent's questions are properly displayed and wait for your responses
+- **AI-Guided Interaction**: The CrewAI chat interface guides you through the entire process
+- **Sequential Task Execution**: Tasks execute in order with proper context passing between agents
+- **Memory Management**: CrewAI's built-in memory system maintains context throughout the workflow
 
 
 ## System Requirements
@@ -131,15 +138,39 @@ start_app.bat --check     # Windows
 start_app.bat --test      # Windows
 ```
 
+
 ## Technical Architecture
 
 ### Core Components
 
-- **`agentic_article_writer_cli.py`** - Main application interface with integrated multi-agent functionality
-- **`crew.py`** - Specialized AI agent configurations and collaboration protocols
+- **`crew.py`** - Class-based CrewAI crew definition with specialized AI agent configurations and collaboration protocols
+- **`main.py`** - Entry point for native CrewAI CLI commands (`crewai chat`, `crewai run`)
+- **`pyproject.toml`** - Project configuration for CrewAI CLI compatibility
 - **`start_app.sh`** - Automated setup and launch for macOS/Linux
 - **`start_app.bat`** - Automated setup and launch for Windows
 - **`test_phoenix_connection.py`** - Advanced analytics and monitoring integration
+
+### Sequential Workflow
+
+The application uses a **sequential process** where tasks execute in a specific order:
+
+1. **Requirements Gathering** → Editor asks clarifying questions
+2. **Brief Creation** → Editor creates detailed project brief
+3. **Research** → Research Agent gathers relevant information
+4. **Analysis** → Analysis Agent structures insights and arguments
+5. **Writing** → Writing Agent crafts the article
+6. **Approval** → Editor presents final article for user approval
+
+Each task has access to the outputs from all previous tasks, ensuring proper context flow and eliminating the context passing issues that can occur in other architectures.
+
+### Architecture Benefits
+
+- **Sequential Process**: Tasks execute in a defined order ensuring proper context flow
+- **Native CrewAI CLI**: Uses `crewai chat` command for proper human input handling
+- **Memory Management**: Built-in memory system maintains context between tasks
+- **Human Input Integration**: Editor agent properly handles user interaction and feedback
+- **Context Passing**: Each task has access to outputs from previous tasks
+- **Future-Proof**: Compatible with CrewAI deployment, testing, and training commands
 
 
 ## Getting Help

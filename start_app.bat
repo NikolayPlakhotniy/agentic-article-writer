@@ -331,14 +331,14 @@ if defined PHOENIX_API_KEY (
 echo.
 echo %YELLOW%Commands:%NC%
 echo   • Type your article request
-echo   • Type 'restart' to start a new article
+echo   • The AI assistant will guide you through the process
 echo   • Type 'quit' or 'exit' to exit application
 echo.
 echo %GREEN%Ready to generate professional articles!%NC%
 echo.
 
-REM Start the application
-python agentic_article_writer_cli.py
+REM Start the application using native CrewAI CLI
+crewai run
 goto :eof
 
 REM Function to show help

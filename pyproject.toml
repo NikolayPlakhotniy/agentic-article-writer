@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic_article_writer"
+version = "1.0.0"
+description = "Multi-agent article generation system using CrewAI"
+authors = [{name = "Agentic Article Writer", email = "contact@example.com"}]
+dependencies = [
+    "crewai>=0.86.0",
+    "crewai-tools>=0.0.1",
+    "arize-phoenix-otel>=0.13.0",
+    "arize-phoenix>=4.0.0",
+    "openinference-instrumentation-crewai>=0.1.0",
+    "opentelemetry-sdk>=1.31.0",
+    "python-dotenv>=1.0.0",
+    "openai>=1.0.0",
+    "requests>=2.31.0",
+    "httpx>=0.25.0",
+    "python-dateutil>=2.8.2",
+    "watchdog>=3.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agentic_article_writer*"]
+
+[tool.crewai]
+type = "crew"

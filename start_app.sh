@@ -1,4 +1,4 @@
-#!/bin/bash
+./#!/bin/bash
 
 # Agentic Article Writer - All-in-One Startup Script
 # =================================================
@@ -299,14 +299,14 @@ start_application() {
     echo ""
     echo -e "${YELLOW}Commands:${NC}"
     echo "  • Type your article request"
-    echo "  • Type 'restart' to start a new article"
+    echo "  • The AI assistant will guide you through the process"
     echo "  • Type 'quit' or 'exit' to exit application"
     echo ""
     echo -e "${GREEN}Ready to generate professional articles!${NC}"
     echo ""
     
-    # Start the application
-    python3 agentic_article_writer_cli.py
+    # Start the application using native CrewAI CLI
+    crewai chat
 }
 
 # Function to show help
